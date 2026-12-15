@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8550
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.educationalsupportactivities.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8550")
+  (:iri-base "https://itonami.cloud/ns/educational-support-activities#")
+
+  (class :educational-support-activities/StudentIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:educational-support-activities/DomainGovernedArtifact])
+    (:primary-key :educational-support-activities/entityId)
+    (:required [:educational-support-activities/entityId :educational-support-activities/studentRef :educational-support-activities/intakeDate :educational-support-activities/jurisdictionCode :educational-support-activities/needsAssessmentScore :educational-support-activities/consentObtained])
+    (:invariant "No StudentIntakeRecord may proceed to RegulatoryAssessment unless consentObtained is true.")
+    (:meaning "governor"))
+
+  (class :educational-support-activities/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:educational-support-activities/DomainGovernedArtifact])
+    (:primary-key :educational-support-activities/entityId)
+    (:required [:educational-support-activities/entityId :educational-support-activities/jurisdictionCode :educational-support-activities/complianceStatus :educational-support-activities/assessmentDate :educational-support-activities/riskScore :educational-support-activities/requiresRemediation])
+    (:invariant "A PlacementReferral cannot be finalized unless the linked IntegrityScreening has integrityVerdict equal to 'pass'.")
+    (:meaning "governor"))
+
+  (class :educational-support-activities/IntegrityScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:educational-support-activities/DomainGovernedArtifact])
+    (:primary-key :educational-support-activities/entityId)
+    (:required [:educational-support-activities/entityId :educational-support-activities/assessmentRef :educational-support-activities/screeningDate :educational-support-activities/anomalyCount :educational-support-activities/integrityVerdict :educational-support-activities/reviewerId])
+    (:invariant "A BackgroundCheckRecord must have clearanceStatus 'cleared' and expiresAt must be after the placementDate.")
+    (:meaning "governor"))
+
+  (class :educational-support-activities/BackgroundCheckRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:educational-support-activities/DomainGovernedArtifact])
+    (:primary-key :educational-support-activities/entityId)
+    (:required [:educational-support-activities/entityId :educational-support-activities/subjectRef :educational-support-activities/checkDate :educational-support-activities/clearanceStatus :educational-support-activities/disqualifyingFindings :educational-support-activities/expiresAt])
+    (:invariant "GovernanceLedgerEntry entries with immutable=true must never be modified or deleted after creation.")
+    (:meaning "store"))
+
+  (class :educational-support-activities/PlacementReferral
+    (:extends [:kotoba/Resource])
+    (:implements [:educational-support-activities/DomainGovernedArtifact])
+    (:primary-key :educational-support-activities/entityId)
+    (:required [:educational-support-activities/entityId :educational-support-activities/studentRef :educational-support-activities/placementDate :educational-support-activities/programCode :educational-support-activities/referralOutcome :educational-support-activities/followUpRequired])
+    (:invariant "The jurisdictionCode on StudentIntakeRecord must match the jurisdictionCode on its linked RegulatoryAssessment.")
+    (:meaning "governor"))
+
+  (class :educational-support-activities/GovernanceLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:educational-support-activities/DomainGovernedArtifact])
+    (:primary-key :educational-support-activities/entityId)
+    (:required [:educational-support-activities/entityId :educational-support-activities/actionRef :educational-support-activities/timestamp :educational-support-activities/actorId :educational-support-activities/decisionOutcome :educational-support-activities/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit-ledger entry recording a governance decision or state transition within the support-services pipeline."))
+
+  (relation :educational-support-activities/studentIntakeToRegulatoryAssessment
+    (:from :educational-support-activities/StudentIntakeRecord)
+    (:to :educational-support-activities/RegulatoryAssessment)
+    (:foreign-key :educational-support-activities/entityId))
+
+  (relation :educational-support-activities/regulatoryAssessmentToIntegrityScreening
+    (:from :educational-support-activities/RegulatoryAssessment)
+    (:to :educational-support-activities/IntegrityScreening)
+    (:foreign-key :educational-support-activities/entityId))
+
+  (relation :educational-support-activities/integrityScreeningToPlacementReferral
+    (:from :educational-support-activities/IntegrityScreening)
+    (:to :educational-support-activities/PlacementReferral)
+    (:foreign-key :educational-support-activities/entityId))
+
+  (relation :educational-support-activities/backgroundCheckToPlacementReferral
+    (:from :educational-support-activities/BackgroundCheckRecord)
+    (:to :educational-support-activities/PlacementReferral)
+    (:foreign-key :educational-support-activities/entityId))
+
+  (relation :educational-support-activities/governanceLedgerEntryToStudentIntakeRecord
+    (:from :educational-support-activities/GovernanceLedgerEntry)
+    (:to :educational-support-activities/StudentIntakeRecord)
+    (:foreign-key :educational-support-activities/entityId))
+
+  (action :educational-support-activities/initiate-student-intake
+    (:target :educational-support-activities/StudentIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new student intake record, validates consent, and triggers the regulatory assessment workflow."))
+
+  (action :educational-support-activities/perform-regulatory-assessment
+    (:target :educational-support-activities/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a jurisdiction-specific regulatory compliance evaluation and records the compliance status."))
+
+  (action :educational-support-activities/conduct-integrity-screening
+    (:target :educational-support-activities/IntegrityScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs automated anomaly detection and bias screening on a regulatory assessment result."))
+
+  (action :educational-support-activities/execute-background-check
+    (:target :educational-support-activities/BackgroundCheckRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a background-check screening for an operator or personnel subject and records clearance status."))
+
+  (action :educational-support-activities/finalize-placement-referral
+    (:target :educational-support-activities/PlacementReferral)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Completes the placement or referral process, linking a student to an approved educational program."))
+
+  (action :educational-support-activities/append-governance-ledger-entry
+    (:target :educational-support-activities/GovernanceLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an immutable audit entry for a governance decision or state transition in the pipeline."))
+
+)
