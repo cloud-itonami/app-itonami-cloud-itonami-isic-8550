@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryAssessment } from './RegulatoryAssessment.js';
-import type { PlacementReferral } from './PlacementReferral.js';
+import type { Isic8550ConceptNode } from './Isic8550ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IntegrityScreening {
+export namespace Isic8550CrosswalkEdge {
   export type PropertyKeys =
-    | 'anomalyCount'
-    | 'assessmentRef'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'integrityVerdict'
-    | 'reviewerId'
-    | 'screeningDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly placementReferrals: PlacementReferral.ObjectSet;
-    readonly regulatoryAssessment: $SingleLinkAccessor<RegulatoryAssessment>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8550ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnomalyCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly anomalyCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentRef'
+     *   display name: 'ConceptNodeId'
      */
-    readonly assessmentRef: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace IntegrityScreening {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace IntegrityScreening {
     /**
      *   property status: active
      *
-     *   display name: 'IntegrityVerdict'
+     *   display name: 'MappingRelation'
      */
-    readonly integrityVerdict: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewerId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly screeningDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace IntegrityScreening {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IntegrityScreening, IntegrityScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8550CrosswalkEdge, Isic8550CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IntegrityScreening.Props = keyof IntegrityScreening.Props,
-  > = $Osdk.Instance<IntegrityScreening, OPTIONS, K>;
+    K extends keyof Isic8550CrosswalkEdge.Props = keyof Isic8550CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8550CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IntegrityScreening.Props = keyof IntegrityScreening.Props,
+    K extends keyof Isic8550CrosswalkEdge.Props = keyof Isic8550CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IntegrityScreening extends $ObjectTypeDefinition {
+export interface Isic8550CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IntegrityScreening';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8550CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IntegrityScreening.ObjectSet;
-    props: IntegrityScreening.Props;
-    linksType: IntegrityScreening.Links;
-    strictProps: IntegrityScreening.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'IntegrityScreening';
-    description: 'Screening record to detect anomalies, bias, or integrity concerns in educational assessments.';
-    displayName: 'Assessment Integrity Screening';
+    objectSet: Isic8550CrosswalkEdge.ObjectSet;
+    props: Isic8550CrosswalkEdge.Props;
+    linksType: Isic8550CrosswalkEdge.Links;
+    strictProps: Isic8550CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8550CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8550 concepts to external registries.';
+    displayName: 'ISIC-8550 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface IntegrityScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      placementReferrals: $ObjectMetadata.Link<PlacementReferral, true>;
-      regulatoryAssessment: $ObjectMetadata.Link<RegulatoryAssessment, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic8550ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnomalyCount'
+       *   display name: 'CanonicalTargetId'
        */
-      anomalyCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentRef'
+       *   display name: 'ConceptNodeId'
        */
-      assessmentRef: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface IntegrityScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface IntegrityScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntegrityVerdict'
+       *   display name: 'MappingRelation'
        */
-      integrityVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerId'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      screeningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface IntegrityScreening extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.IntegrityScreening';
+    rid: 'ri.Isic8550CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IntegrityScreening = {
+export const Isic8550CrosswalkEdge = {
   type: 'object',
-  apiName: 'IntegrityScreening',
+  apiName: 'Isic8550CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IntegrityScreening',
+    rid: 'ri.Isic8550CrosswalkEdge',
   },
-} satisfies IntegrityScreening & { internalDoNotUseMetadata: { rid: string } } as IntegrityScreening;
+} satisfies Isic8550CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8550CrosswalkEdge;
