@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryAssessment } from './RegulatoryAssessment.js';
-import type { GovernanceLedgerEntry } from './GovernanceLedgerEntry.js';
+import type { Isic8550SchemeEntry } from './Isic8550SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StudentIntakeRecord {
+export namespace Isic8550Receipt {
   export type PropertyKeys =
-    | 'consentObtained'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeDate'
-    | 'jurisdictionCode'
-    | 'needsAssessmentScore'
-    | 'studentRef'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly intakeRecord: $SingleLinkAccessor<GovernanceLedgerEntry>;
-    readonly regulatoryAssessments: RegulatoryAssessment.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8550SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentObtained'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentObtained: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace StudentIntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace StudentIntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'ReceiptId'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'NeedsAssessmentScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly needsAssessmentScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StudentRef'
+     *   display name: 'RootCid'
      */
-    readonly studentRef: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace StudentIntakeRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StudentIntakeRecord, StudentIntakeRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8550Receipt, Isic8550Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StudentIntakeRecord.Props = keyof StudentIntakeRecord.Props,
-  > = $Osdk.Instance<StudentIntakeRecord, OPTIONS, K>;
+    K extends keyof Isic8550Receipt.Props = keyof Isic8550Receipt.Props,
+  > = $Osdk.Instance<Isic8550Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StudentIntakeRecord.Props = keyof StudentIntakeRecord.Props,
+    K extends keyof Isic8550Receipt.Props = keyof Isic8550Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StudentIntakeRecord extends $ObjectTypeDefinition {
+export interface Isic8550Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StudentIntakeRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8550Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StudentIntakeRecord.ObjectSet;
-    props: StudentIntakeRecord.Props;
-    linksType: StudentIntakeRecord.Links;
-    strictProps: StudentIntakeRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StudentIntakeRecord';
-    description: 'A record capturing the initial enrollment and needs-assessment data for a student entering the educational-support pipeline.';
-    displayName: 'Student Intake Record';
+    objectSet: Isic8550Receipt.ObjectSet;
+    props: Isic8550Receipt.Props;
+    linksType: Isic8550Receipt.Links;
+    strictProps: Isic8550Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8550Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8550.';
+    displayName: 'ISIC-8550 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface StudentIntakeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intakeRecord: $ObjectMetadata.Link<GovernanceLedgerEntry, false>;
-      regulatoryAssessments: $ObjectMetadata.Link<RegulatoryAssessment, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8550SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentObtained'
+       *   display name: 'CanonicalTargetId'
        */
-      consentObtained: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface StudentIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface StudentIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeDate'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'ReceiptId'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NeedsAssessmentScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      needsAssessmentScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StudentRef'
+       *   display name: 'RootCid'
        */
-      studentRef: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface StudentIntakeRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StudentIntakeRecord';
+    rid: 'ri.Isic8550Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StudentIntakeRecord = {
+export const Isic8550Receipt = {
   type: 'object',
-  apiName: 'StudentIntakeRecord',
+  apiName: 'Isic8550Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StudentIntakeRecord',
+    rid: 'ri.Isic8550Receipt',
   },
-} satisfies StudentIntakeRecord & { internalDoNotUseMetadata: { rid: string } } as StudentIntakeRecord;
+} satisfies Isic8550Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8550Receipt;
